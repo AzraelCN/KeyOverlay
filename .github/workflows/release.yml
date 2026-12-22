@@ -1,6 +1,0 @@
-name: release
-
-on:/n  workflow_dispatch:/n/npermissions:/n  contents: write
-
-jobs:/n  publish:/n    runs-on: ubuntu-latest
-    steps:/n      - run: echo done
