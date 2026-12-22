@@ -1,26 +1,6 @@
 name: release
 
-on:
-  push:
-    paths:
-      - ".github/workflows/release.yml"
+on:/n  workflow_dispatch:/n/npermissions:/n  contents: write
 
-permissions:
-  contents: write
-
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build executable
-        run: |
-          cat release_parts/part*.txt | tr -d '\r\n' | base64 -d > KeyOverlay.exe
-          chmod +x KeyOverlay.exe
-          ls -l KeyOverlay.exe
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "KeyOverlay v1.0.0" --notes "Windows 键鼠操作显示悬浮窗。下载 KeyOverlay.exe 双击运行。"
-          gh release upload v1.0.0 KeyOverlay.exe --clobber
+jobs:/n  publish:/n    runs-on: ubuntu-latest
+    steps:/n      - run: echo done
